@@ -21,5 +21,49 @@ Comment classer le bulletin de la meilleure à la moins bonne moyenne avec .sort
 // ===== FIN ÉNONCÉ =====
 
 // ✍️ Ton code ici 👇 (règles : const/let, ===, gabarits littéraux, fonctions fléchées, camelCase)
+const promo = [
+  { nom: "Amani", notes: [14, 16, 15] },
+  { nom: "Bijou", notes: [17, 18, 16] },
+  { nom: "Christian", notes: [8, 11, 9] },
+  { nom: "Divine", notes: [12, 10, 14] },
+  { nom: "Exaucé", notes: [16, 15, 19] }
+];
 
+const calculerMoyenne = (notes) => {
+  let somme = 0;
+
+  for (let i = 0; i < notes.length; i++) {
+    somme += notes[i];
+  }
+
+  const moyenneBrute = somme / notes.length;
+  return Math.round(moyenneBrute * 10) / 10;
+};
+
+const bulletin = promo.map((etudiant) => {
+  const moyenne = calculerMoyenne(etudiant.notes);
+  let mention = "Rattrapage";
+
+  if (moyenne >= 16) {
+    mention = "Excellent";
+  } else if (moyenne >= 10) {
+    mention = "Admis";
+  }
+
+  return {
+    nom: etudiant.nom,
+    moyenne,
+    mention
+  };
+});
+
+const admis = bulletin.filter(
+  (ligne) => ligne.mention === "Excellent" || ligne.mention === "Admis"
+);
+const premierExcellent = bulletin.find((ligne) => ligne.mention === "Excellent");
+
+console.table(bulletin);
+console.log(
+  `Moyennes : ${bulletin.map((ligne) => ligne.moyenne).join(", ")} ; ${admis.length} admis ; premier Excellent : ${premierExcellent ? premierExcellent.nom : "Aucun"}.`
+);
 

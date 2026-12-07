@@ -340,11 +340,39 @@ Total : 48 h — Salaire : 130000 FC ; jour le plus chargé : mercredi (10 h).
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## `console.table()` sélectif et valeurs retournées quand il n'y a aucune correspondance
+
+### Afficher seulement `nom` et `stock` avec `console.table()`
+
+`console.table(tabularData, properties)` accepte un second argument optionnel (`properties`) : un tableau de noms de propriétés (colonnes) à afficher :
+
+```javascript
+console.table(inventaire, ["nom", "stock"]);
 
 **Mon test dans la console :**
 
-```js
+```PS C:\Users\PATIENT KOM\Documents\dw-soir-c-w1-kin-exercices-introduction-a-la-programmation-patientkom97> node semaine-13/A3-inventaire.js   
+┌─────────┬─────┬────────────────────┬────────────────┬────────┬───────┐
+│ (index) │ id  │ nom                │ categorie      │ prixFC │ stock │
+├─────────┼─────┼────────────────────┼────────────────┼────────┼───────┤
+│ 0       │ 101 │ 'Clé USB 32 Go'    │ 'Informatique' │ 14000  │ 25    │
+│ 1       │ 102 │ 'Sac à dos Kadea'  │ 'Accessoires'  │ 42000  │ 0     │
+│ 2       │ 103 │ 'Souris sans fil'  │ 'Informatique' │ 28000  │ 12    │
+│ 3       │ 104 │ 'Gourde isotherme' │ 'Accessoires'  │ 21000  │ 8     │
+│ 4       │ 105 │ 'Casque audio'     │ 'Informatique' │ 70000  │ 0     │
+│ 5       │ 106 │ 'Carnet de notes'  │ 'Papeterie'    │ 7000   │ 40    │
+└─────────┴─────┴────────────────────┴────────────────┴────────┴───────┘
+Informatique (3) : 101, 103, 105
+Prix USD : 5, 15, 10, 8, 25, 3
+chercherProduit(104) -> {
+  id: 104,
+  nom: 'Gourde isotherme',
+  categorie: 'Accessoires',
+  prixFC: 21000,
+  stock: 8
+}
+chercherProduit(999) -> Produit introuvable
+Produits en rupture de stock : 2
 // colle ici le test que tu as exécuté et le résultat obtenu
 ```
 
@@ -356,13 +384,57 @@ Total : 48 h — Salaire : 130000 FC ; jour le plus chargé : mercredi (10 h).
 
 **Question :** Comment classer le bulletin de la meilleure à la moins bonne moyenne avec .sort() ? Pourquoi .sort() modifie-t-il le tableau d'origine, et comment l'éviter ?
 
-**Ma réponse (avec mes mots, 3 à 5 lignes) :**
+**Ma réponse (avec mes mots, 3 à 5 lignes) :**£
 
-...
+...## Trier avec `.sort()` et préserver le tableau d'origine
+
+### Classer le bulletin de la meilleure à la moins bonne moyenne avec `.sort()`
+
+`Array.prototype.sort()` prend une fonction de comparaison `(a, b)` :
+- Si la valeur retournée est **négative**, `a` passe avant `b`.
+- Si elle est **positive**, `b` passe avant `a`.
+- Si elle vaut **`0`**, l'ordre relatif reste inchangé.
+
+Pour trier du plus grand au plus petit score (`b.moyenne - a.moyenne`) :
+
+```javascript
+const bulletinTries = [...bulletin].sort((a, b) => b.moyenne - a.moyenne);
 
 **Mon test dans la console :**
 
-```js
+```PS C:\Users\PATIENT KOM\Documents\dw-soir-c-w1-kin-exercices-introduction-a-la-programmation-patientkom97> node semaine-13/A3-inventaire.js   
+┌─────────┬─────┬────────────────────┬────────────────┬────────┬───────┐
+│ (index) │ id  │ nom                │ categorie      │ prixFC │ stock │
+├─────────┼─────┼────────────────────┼────────────────┼────────┼───────┤
+│ 0       │ 101 │ 'Clé USB 32 Go'    │ 'Informatique' │ 14000  │ 25    │
+│ 1       │ 102 │ 'Sac à dos Kadea'  │ 'Accessoires'  │ 42000  │ 0     │
+│ 2       │ 103 │ 'Souris sans fil'  │ 'Informatique' │ 28000  │ 12    │
+│ 3       │ 104 │ 'Gourde isotherme' │ 'Accessoires'  │ 21000  │ 8     │
+│ 4       │ 105 │ 'Casque audio'     │ 'Informatique' │ 70000  │ 0     │
+│ 5       │ 106 │ 'Carnet de notes'  │ 'Papeterie'    │ 7000   │ 40    │
+└─────────┴─────┴────────────────────┴────────────────┴────────┴───────┘
+Informatique (3) : 101, 103, 105
+Prix USD : 5, 15, 10, 8, 25, 3
+chercherProduit(104) -> {
+  id: 104,
+  nom: 'Gourde isotherme',
+  categorie: 'Accessoires',
+  prixFC: 21000,
+  stock: 8
+}
+chercherProduit(999) -> Produit introuvable
+Produits en rupture de stock : 2
+PS C:\Users\PATIENT KOM\Documents\dw-soir-c-w1-kin-exercices-introduction-a-la-programmation-patientkom97> node semaine-13/A4-classement.js
+┌─────────┬─────────────┬─────────┬──────────────┐
+│ (index) │ nom         │ moyenne │ mention      │
+├─────────┼─────────────┼─────────┼──────────────┤
+│ 0       │ 'Amani'     │ 15      │ 'Admis'      │
+│ 1       │ 'Bijou'     │ 17      │ 'Excellent'  │
+│ 2       │ 'Christian' │ 9.3     │ 'Rattrapage' │
+│ 3       │ 'Divine'    │ 12      │ 'Admis'      │
+│ 4       │ 'Exaucé'    │ 16.7    │ 'Excellent'  │
+└─────────┴─────────────┴─────────┴──────────────┘
+Moyennes : 15, 17, 9.3, 12, 16.7 ; 4 admis ; premier Excellent : Bijou.
 // colle ici le test que tu as exécuté et le résultat obtenu
 ```
 
