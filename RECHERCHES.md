@@ -200,7 +200,15 @@ On peut utiliser le **retour implicite** (sans `{}` ni `return`) **uniquement lo
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## Pourquoi FizzBuzz est-il célèbre dans les entretiens d'embauche de développeurs ?
+
+FizzBuzz est devenu un classique des entretiens techniques parce qu'il agit comme un **filtre rapide de base** sur plusieurs fondamentaux :
+
+1. **Maîtrise des structures de contrôle** : savoir écrire une boucle (`for`), poser des conditions (`if / else if / else`) et gérer un accumulateur ou un affichage propre.
+2. **Compréhension des opérateurs arithmétiques et logiques** : utiliser l'opérateur reste (`%`) pour tester la divisibilité et combiner deux conditions (`&&`).
+3. **Attention à la logique et à l'ordre des conditions** : tester les multiples communs (3 et 5) avant les cas simples évite les bugs classiques où la première branche vraie masque le cas combiné.
+
+Il permet d'écarter rapidement les candidats qui ont du mal à traduire un énoncé simple en logique exécutable, tout en restant assez court pour laisser place à des questions plus approfondies ensuite.
 
 **Mon test dans la console :**
 
