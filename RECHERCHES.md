@@ -281,7 +281,16 @@ Il existe **8 valeurs `falsy`** en JavaScript :
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## L'opérateur `??` (coalescence des nuls) vs `||` (OU logique)
+
+### Que fait l'opérateur `??` ?
+
+L'opérateur de **coalescence des nuls** (`??`) renvoie l'opérande de droite **uniquement lorsque l'opérande de gauche vaut `null` ou `undefined`**. Dans tous les autres cas, il renvoie l'opérande de gauche.
+
+### En quoi `??` est-il différent de `||` ?
+
+- **`||`** déclenche la valeur de secours pour **toute valeur `falsy`** (`false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, `NaN`). Cela peut écraser des valeurs légitimes comme `0` (un score nul ou une quantité de zéro) ou `""` (une chaîne vide intentionnelle).
+- **`??`** ne déclenche la valeur de secours que pour **`null` et `undefined`**, préservant ainsi `0`, `false` et `""`.
 
 **Mon test dans la console :**
 
