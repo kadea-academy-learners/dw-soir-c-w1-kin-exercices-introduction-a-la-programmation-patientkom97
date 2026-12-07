@@ -448,7 +448,29 @@ Moyennes : 15, 17, 9.3, 12, 16.7 ; 4 admis ; premier Excellent : Bijou.
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## Recherche dichotomique et borne des 7 essais (1 à 100)
+
+### Qu'est-ce que la recherche dichotomique ?
+
+La **recherche dichotomique** (ou recherche binaire) consiste à diviser par deux la taille de l'espace de recherche à chaque étape.
+
+À chaque essai, on choisit la valeur située au milieu de l'intervalle possible :
+- Si c'est la bonne valeur, la recherche s'arrête.
+- Si le nombre mystère est **plus grand**, on élimine la moitié inférieure (ainsi que le milieu).
+- Si le nombre mystère est **plus petit**, on élimine la moitié supérieure (ainsi que le milieu).
+
+### Pourquoi 7 essais suffisent-ils toujours entre 1 et 100 ?
+
+À chaque coup optimal, le nombre de candidats restants est divisé par 2 (au pire cas) :
+- Après **1** essai : au plus `50` nombres restants
+- Après **2** essais : au plus `25` nombres restants
+- Après **3** essais : au plus `13` nombres restants
+- Après **4** essais : au plus `7` nombres restants
+- Après **5** essais : au plus `4` nombres restants
+- Après **6** essais : au plus `2` nombres restants
+- Après **7** essais : au plus `1` nombre restant (la solution est forcément trouvée)
+
+Mathématiquement, il faut au plus $\lceil \log_2(N) \rceil$ essais pour un intervalle de taille $N$. Pour $N = 100$, comme $2^6 = 64 < 100 \le 128 = 2^7$, la borne supérieure vaut $\lceil \log_2(100) \rceil = 7$.
 
 **Mon test dans la console :**
 

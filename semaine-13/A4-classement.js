@@ -56,7 +56,6 @@ const bulletin = promo.map((etudiant) => {
     mention
   };
 });
-
 const admis = bulletin.filter(
   (ligne) => ligne.mention === "Excellent" || ligne.mention === "Admis"
 );

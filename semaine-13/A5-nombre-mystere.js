@@ -22,4 +22,52 @@ Explique la « recherche dichotomique » et pourquoi 7 essais suffisent toujours
 
 // ✍️ Ton code ici 👇 (règles : const/let, ===, gabarits littéraux, fonctions fléchées, camelCase)
 
+const jouerNombreMystere = () => {
+  const nombreMystere = Math.floor(Math.random() * 100) + 1;
+  const maxEssais = 7;
+  let essaisUtilises = 0;
+  let trouve = false;
 
+  while (trouve === false && essaisUtilises < maxEssais) {
+    const essaisRestants = maxEssais - essaisUtilises;
+    const saisie = prompt(
+      `Devine le nombre mystère (entre 1 et 100). Essais restants : ${essaisRestants}`
+    );
+
+    if (saisie === null) {
+      console.log("Partie annulée.");
+      return;
+    }
+
+    const texteNettoye = saisie.trim();
+    const proposition = Number(texteNettoye);
+
+    if (
+      texteNettoye === "" ||
+      Number.isNaN(proposition) === true ||
+      Number.isInteger(proposition) === false ||
+      proposition < 1 ||
+      proposition > 100
+    ) {
+      console.log("Saisie invalide : entre un nombre entier compris entre 1 et 100.");
+      continue;
+    }
+
+    essaisUtilises += 1;
+
+    if (proposition === nombreMystere) {
+      trouve = true;
+      console.log(`Trouvé en ${essaisUtilises} essais !`);
+    } else if (proposition < nombreMystere) {
+      console.log("Plus grand");
+    } else {
+      console.log("Plus petit");
+    }
+  }
+
+  if (trouve === false) {
+    console.log(`Perdu ! Les ${maxEssais} essais sont épuisés. Le nombre mystère était ${nombreMystere}.`);
+  }
+};
+
+jouerNombreMystere();
