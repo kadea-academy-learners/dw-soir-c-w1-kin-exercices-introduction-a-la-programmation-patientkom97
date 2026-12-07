@@ -173,7 +173,16 @@ On peut utiliser le **retour implicite** (sans `{}` ni `return`) **uniquement lo
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## Les mots-clés `continue` et `break` dans les boucles
+
+### À quoi sert le mot-clé `continue` ?
+
+`continue` interrompt **uniquement l'itération courante** de la boucle (`for`, `while`, `do...while`), passe immédiatement à la mise à jour du compteur / évaluation de la condition, et démarre l'itération suivante.
+
+### Quelle différence avec `break` ?
+
+- **`continue`** : **saute le reste du tour en cours** et **continue** la boucle au tour suivant.
+- **`break`** : **quitte immédiatement et définitivement** la boucle en cours, sans exécuter les itérations suivantes.
 
 **Mon test dans la console :**
 

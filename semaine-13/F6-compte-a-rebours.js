@@ -19,5 +19,35 @@ Recherche (à rédiger dans RECHERCHES.md) :
 // ===== FIN ÉNONCÉ =====
 
 // ✍️ Ton code ici 👇 (règles : const/let, ===, gabarits littéraux, fonctions fléchées, camelCase)
+// Étape 1 & 3 : de 10 à 1 en sautant 5 avec continue, puis "Décollage !"
+const lancerCompteAReboursAvecSaut = () => {
+  const etapes = [];
 
+  for (let i = 10; i >= 1; i--) {
+    if (i === 5) {
+      continue;
+    }
+    etapes.push(`${i}`);
+  }
 
+  etapes.push("Décollage !");
+  console.log(etapes.join(", "));
+};
+
+lancerCompteAReboursAvecSaut();
+
+// Étape 2 : uniquement les nombres pairs de 10 à 1, puis "Décollage !"
+const lancerCompteAReboursPairs = () => {
+  const pairs = [];
+
+  for (let i = 10; i >= 1; i--) {
+    if (i % 2 === 0) {
+      pairs.push(`${i}`);
+    }
+  }
+
+  pairs.push("Décollage !");
+  console.log(pairs.join(", "));
+};
+
+lancerCompteAReboursPairs();
