@@ -250,7 +250,20 @@ console.log(nouveauSolde.toLocaleString("fr-FR")); // "75 000"
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## Liste complète des valeurs `falsy` en JavaScript
+
+En JavaScript, une valeur est **falsy** si elle est évaluée comme `false` lorsqu'elle est convertie en booléen (par exemple dans une condition `if (...)`, un opérateur ternaire ou `Boolean(valeur)`). Toute autre valeur est **truthy** (y compris les objets `{}` et tableaux `[]`, même vides).
+
+Il existe **8 valeurs `falsy`** en JavaScript :
+
+1. **`false`** : le booléen faux.
+2. **`0`** : le nombre zéro.
+3. **`-0`** : le zéro négatif.
+4. **`0n`** : la valeur `BigInt` zéro.
+5. **`""`** *(ainsi que `''` ou `` `` ``)* : une chaîne de caractères vide (de longueur `0`).
+6. **`null`** : l'absence intentionnelle de valeur.
+7. **`undefined`** : valeur non définie / non assignée.
+8. **`NaN`** : Not-a-Number.
 
 **Mon test dans la console :**
 

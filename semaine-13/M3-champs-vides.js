@@ -21,3 +21,12 @@ Quelle est la liste complète des valeurs falsy en JavaScript ? (Indice : il y e
 // ✍️ Ton code ici 👇 (règles : const/let, ===, gabarits littéraux, fonctions fléchées, camelCase)
 
 
+const estRempli = (valeur) => (valeur ? "rempli" : "vide");
+
+const valeursTest = [
+  "",
+  "Esther",  0,  42,  null,  undefined,  NaN,  " ",  "0",  false
+];
+
+const resultats = valeursTest.map((valeur) => estRempli(valeur));
+console.log(resultats.join(", "));
