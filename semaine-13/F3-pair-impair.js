@@ -21,3 +21,16 @@ Que renvoie -7 % 2 ? Déduis-en pourquoi il vaut mieux tester % 2 !== 0 plutôt 
 // ✍️ Ton code ici 👇 (règles : const/let, ===, gabarits littéraux, fonctions fléchées, camelCase)
 
 
+const numeroTicket = 17;
+
+const verifierTicket = (ticket) => {
+  if (ticket % 2 === 0) {
+    console.log(`Ticket ${ticket} : pair, tu gagnes un tote bag.`);
+  } else {
+    console.log(`Ticket ${ticket} : impair, tu gagnes un stylo.`);
+  }
+};
+
+verifierTicket(numeroTicket);
+verifierTicket(24);
+verifierTicket(0);

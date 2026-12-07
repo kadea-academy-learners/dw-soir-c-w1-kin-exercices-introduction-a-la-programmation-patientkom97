@@ -75,7 +75,19 @@ Utilisez **`Number.isNaN(valeur)`** :
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## Modulo `%` avec les nombres négatifs et test d'imparité
+
+### Que renvoie `-7 % 2` ?
+
+En JavaScript, l'opérateur `%` est l'opérateur de **reste** (et non le modulo mathématique toujours positif), et le résultat conserve le **signe du dividende** (le premier opérande).
+
+Ainsi, `-7 % 2` renvoie **`-1`**.
+
+### Pourquoi tester `n % 2 !== 0` plutôt que `n % 2 === 1` ?
+
+- Si `n` est un nombre impair négatif (par exemple `-7`), `n % 2` vaut `-1`, donc `n % 2 === 1` est **`false`** et vous rateriez des nombres impairs négatifs.
+- En revanche, pour **tout** entier impair (positif ou négatif), le reste de la division par `2` n'est jamais nul (`0`), tandis que pour tout entier pair (y compris `0` et les pairs négatifs comme `-4`), le reste vaut `0`.
+- Tester `n % 2 !== 0` (ou `n % 2 === 0` dans le `if` et `else` pour l'impair) fonctionne donc de manière fiable sur les entiers positifs, nuls et négatifs.
 
 **Mon test dans la console :**
 
