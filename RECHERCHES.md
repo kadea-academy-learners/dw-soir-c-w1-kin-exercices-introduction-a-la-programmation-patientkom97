@@ -138,7 +138,24 @@ peutAcceder(false, "");
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## Parenthèses des paramètres et retour implicite dans les fonctions fléchées
+
+### Quand peut-on enlever les parenthèses autour des paramètres ?
+
+On peut omettre les parenthèses `()` autour des paramètres **uniquement lorsqu'il y a exactement un seul paramètre simple** (sans valeur par défaut, sans déstructuration ni paramètre du reste `...args`) :
+
+- **1 paramètre simple** : `(x) => x * 2` peut s'écrire `x => x * 2`.
+- **0 paramètre** : les parenthèses sont **obligatoires** : `() => "Bonjour"`.
+- **2 paramètres ou plus** : les parenthèses sont **obligatoires** : `(a, b) => a + b`.
+- **Paramètre par défaut, déstructuration ou rest** : les parenthèses sont **obligatoires** : `(nom = "Ami") => `Salut ${nom}``.
+
+### Quand peut-on enlever `return` et les accolades `{}` ?
+
+On peut utiliser le **retour implicite** (sans `{}` ni `return`) **uniquement lorsque le corps de la fonction est une expression unique** dont la valeur évaluée doit être retournée :
+
+- **Expression unique** : `const carre = (n) => n * n;` retourne automatiquement `n * n`.
+- **Bloc d'instructions ou plusieurs étapes** : les accolades `{}` sont **obligatoires**, et il faut écrire `return` explicitement pour renvoyer une valeur.
+- **Retourner un littéral d'objet directement** : il faut entourer l'objet de parenthèses `({})`, sinon `{}` est interprété comme un bloc de code : `const creerUser = (nom) => ({ nom });`.
 
 **Mon test dans la console :**
 
