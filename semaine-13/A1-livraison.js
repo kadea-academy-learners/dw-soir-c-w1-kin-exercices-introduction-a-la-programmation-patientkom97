@@ -21,6 +21,30 @@ Pourquoi 0.1 + 0.2 ne donne-t-il pas 0.3 en JavaScript ? Et pourquoi toFixed() e
 `;
 // ===== FIN ÉNONCÉ =====
 
-// ✍️ Ton code ici 👇 (règles : const/let, ===, gabarits littéraux, fonctions fléchées, camelCase)
+const calculerLivraison = (distanceKm, poidsKg, estUrgent = false) => {
+  let tarifBase = 0;
 
+  if (distanceKm <= 5) {
+    tarifBase = 2000;
+  } else if (distanceKm <= 15) {
+    tarifBase = 4000;
+  } else {
+    tarifBase = 7000;
+  }
+  let montant = tarifBase;
+  if (poidsKg > 10) {
+    montant += 1500;
+  }
 
+  if (estUrgent === true) {
+    montant *= 1.5;
+  }
+
+  const montantAvecTva = montant * 1.16;
+
+  return Math.round(montantAvecTva);
+};
+
+console.log(`3 km, 2 kg -> ${calculerLivraison(3, 2)}`);
+console.log(`10 km, 12 kg, urgent -> ${calculerLivraison(10, 12, true)}`);
+console.log(`20 km, 5 kg -> ${calculerLivraison(20, 5)}`);
