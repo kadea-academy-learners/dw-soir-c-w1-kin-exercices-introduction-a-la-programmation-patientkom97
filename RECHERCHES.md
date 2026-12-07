@@ -11,7 +11,17 @@
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## Pourquoi `typeof null` renvoie-t-il `'object'` ?
+
+C'est un **bogue historique** de la toute première version de JavaScript (1995).
+
+À l'origine, les valeurs en JavaScript étaient représentées sous forme de balises de type sur 32 bits, où les bits de poids faible indiquaient le type de la donnée :
+- `000` (ou `0`) correspondait aux **objets** ;
+- la valeur `null` était représentée par le pointeur nul (`0x00`), dont les bits de type correspondaient à ceux d'un objet.
+
+Lorsque l'opérateur `typeof` a été écrit, il vérifiait ces bits de type et a donc classé `null` comme `'object'`.
+
+Ce comportement n'a jamais été corrigé dans ECMAScript afin de ne pas casser les millions de scripts existants qui s'appuyaient déjà dessus (ou qui utilisaient `typeof x === "object"` pour tester une valeur non primitive). Pour tester explicitement `null`, il faut donc utiliser `valeur === null`.
 
 **Mon test dans la console :**
 
@@ -474,7 +484,7 @@ Mathématiquement, il faut au plus $\lceil \log_2(N) \rceil$ essais pour un inte
 
 **Mon test dans la console :**
 
-```js
+```
 // colle ici le test que tu as exécuté et le résultat obtenu
 ```
 
