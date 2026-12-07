@@ -31,3 +31,44 @@ Comment afficher seulement les colonnes nom et stock avec console.table() ? Et q
 // ✍️ Ton code ici 👇 (règles : const/let, ===, gabarits littéraux, fonctions fléchées, camelCase)
 
 
+const inventaire = [
+  { id: 101, nom: "Clé USB 32 Go", categorie: "Informatique", prixFC: 14000, stock: 25 },
+  { id: 102, nom: "Sac à dos Kadea", categorie: "Accessoires", prixFC: 42000, stock: 0 },
+  { id: 103, nom: "Souris sans fil", categorie: "Informatique", prixFC: 28000, stock: 12 },
+  { id: 104, nom: "Gourde isotherme", categorie: "Accessoires", prixFC: 21000, stock: 8 },
+  { id: 105, nom: "Casque audio", categorie: "Informatique", prixFC: 70000, stock: 0 },
+  { id: 106, nom: "Carnet de notes", categorie: "Papeterie", prixFC: 7000, stock: 40 }
+];
+
+console.table(inventaire);
+
+const produitsInformatique = inventaire.filter(
+  (produit) => produit.categorie === "Informatique"
+);
+
+const TAUX = 2800;
+const inventaireAvecUsd = inventaire.map((produit) => ({
+  ...produit,
+  prixUSD: Math.round(produit.prixFC / TAUX)
+}));
+
+const chercherProduit = (id) => {
+  const produitTrouve = inventaire.find((produit) => produit.id === id);
+
+  if (produitTrouve === undefined) {
+    return "Produit introuvable";
+  }
+
+  return produitTrouve;
+};
+
+const produitsEnRupture = inventaire.filter((produit) => produit.stock === 0);
+const nombreRuptures = produitsEnRupture.length;
+
+console.log(
+  `Informatique (${produitsInformatique.length}) : ${produitsInformatique.map((p) => p.id).join(", ")}`
+);
+console.log(`Prix USD : ${inventaireAvecUsd.map((p) => p.prixUSD).join(", ")}`);
+console.log("chercherProduit(104) ->", chercherProduit(104));
+console.log("chercherProduit(999) ->", chercherProduit(999));
+console.log(`Produits en rupture de stock : ${nombreRuptures}`);

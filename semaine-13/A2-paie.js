@@ -22,3 +22,36 @@ La méthode .reduce() n'a pas été vue en atelier. Explique ce qu'elle fait et 
 // ✍️ Ton code ici 👇 (règles : const/let, ===, gabarits littéraux, fonctions fléchées, camelCase)
 
 
+const heuresSemaine = [8, 9, 10, 8, 7, 6];
+const joursSemaine = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+
+let totalHeures = 0;
+heuresSemaine.forEach((heures) => {
+  totalHeures += heures;
+});
+
+const calculerSalaire = (heures, tauxHoraire = 2500) => {
+  if (heures <= 40) {
+    return heures * tauxHoraire;
+  }
+
+  const heuresNormales = 40;
+  const heuresSup = heures - 40;
+
+  return heuresNormales * tauxHoraire + heuresSup * tauxHoraire * 1.5;
+};
+
+let indexMax = 0;
+for (let i = 1; i < heuresSemaine.length; i++) {
+  if (heuresSemaine[i] > heuresSemaine[indexMax]) {
+    indexMax = i;
+  }
+}
+
+const salaireTotal = calculerSalaire(totalHeures);
+const jourPlusCharge = joursSemaine[indexMax];
+const heuresMax = heuresSemaine[indexMax];
+
+console.log(
+  `Total : ${totalHeures} h — Salaire : ${salaireTotal} FC ; jour le plus chargé : ${jourPlusCharge} (${heuresMax} h).`
+);

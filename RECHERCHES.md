@@ -263,11 +263,32 @@
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...# Recherches — Précision décimale en JavaScript
+
+## Pourquoi `0.1 + 0.2` ne donne-t-il pas `0.3` en JavaScript ?
+
+JavaScript représente tous les nombres (`Number`) selon le standard **IEEE 754 en virgule flottante double précision (64 bits)**, en **base 2 (binaire)** et non en base 10.
+
+Certains nombres décimaux simples en base 10, comme `0.1` ou `0.2`, n'ont pas de représentation binaire finie : ce sont des suites infinies de bits qui sont tronquées/arrondies lors du stockage en mémoire :
+- `0.1` est stocké approximativement comme `0.10000000000000000555...`
+- `0.2` est stocké approximativement comme `0.20000000000000001110...`
+
+Quand JavaScript additionne ces deux approximations binaires, l'écart s'accumule et produit `0.30000000000000004`, ce qui rend `0.1 + 0.2 === 0.3` faux (`false`).
+
+## Pourquoi `toFixed()` est-il un piège si on veut continuer à calculer ?
+
+`Number.prototype.toFixed(n)` renvoie une **chaîne de caractères (`string`)**, pas un nombre (`number`).
+
+Si vous continuez à faire des calculs dessus :
+1. **Avec `+` (addition)** : l'opérateur `+` effectue une **concaténation de chaînes** si l'un des opérandes est un `string`. Par exemple, `(0.1 + 0.2).toFixed(1) + 0.5` donne `"0.30.5"` au lieu de `0.8`.
+2. **Avec d'autres opérateurs (`*`, `-`, `/`)** : JavaScript convertit implicitement la chaîne en nombre, mais vous avez déjà forcé un arrondi intermédiaire qui peut introduire des erreurs d'arrondi cumulées ou une perte de précision avant la fin du calcul.
+
+Bonne pratique : garder les calculs en nombres (ou travailler en centimes / plus petite unité entière quand c'est pertinent) et n'appeler `toFixed()` (ou `Math.round()`) qu'au moment de l'affichage ou de l'arrondi final, ou reconvertir explicitement avec `Number(...)` si nécessaire.
 
 **Mon test dans la console :**
 
-```js
+```PS C:\Users\PATIENT KOM\Documents\dw-soir-c-w1-kin-exercices-introduction-a-la-programmation-patientkom97> node semaine-13/A2-paie.js        
+Total : 48 h — Salaire : 130000 FC ; jour le plus chargé : mercredi (10 h).
 // colle ici le test que tu as exécuté et le résultat obtenu
 ```
 
@@ -281,10 +302,30 @@
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+## La méthode `.reduce()` et réécriture de l'étape 2
+
+### Ce que fait `.reduce()`
+
+`Array.prototype.reduce(callback, valeurInitiale)` parcourt un tableau de gauche à droite pour le **réduire à une seule valeur** (un nombre, une chaîne, un objet, un tableau, etc.).
+
+À chaque itération, la fonction de rappel reçoit :
+1. **`accumulateur`** : la valeur retournée lors de l'itération précédente (ou `valeurInitiale` au tout premier tour).
+2. **`elementCourant`** : l'élément du tableau en cours de traitement.
+3. **`index`** *(optionnel)* et **`tableau`** *(optionnel)*.
+
+Fournir une `valeurInitiale` (ici `0`) est une bonne pratique : cela évite les erreurs sur un tableau vide et clarifie le type de résultat attendu.
+
+### Étape 2 réécrite avec `.reduce()`
+
+```javascript
+const totalHeuresReduce = heuresSemaine.reduce(
+  (accumulateur, heures) => accumulateur + heures,
+  0
+);
 
 **Mon test dans la console :**
-
+PS C:\Users\PATIENT KOM\Documents\dw-soir-c-w1-kin-exercices-introduction-a-la-programmation-patientkom97> node semaine-13/A2-paie.js        
+Total : 48 h — Salaire : 130000 FC ; jour le plus chargé : mercredi (10 h).
 ```js
 // colle ici le test que tu as exécuté et le résultat obtenu
 ```
