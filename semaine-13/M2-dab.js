@@ -24,4 +24,27 @@ Comment afficher 75000 sous la forme 75 000 avec toLocaleString() ?
 
 // ✍️ Ton code ici 👇 (règles : const/let, ===, gabarits littéraux, fonctions fléchées, camelCase)
 
+const retirer = (solde, montant) => {
+  const plafondMax = 500000;
+  const coupure = 5000;
 
+  if (montant <= 0 || montant % coupure !== 0) {
+    return "Montant invalide : multiples de 5 000 FC uniquement";
+  }
+
+  if (montant > plafondMax) {
+    return "Plafond dépassé : 500 000 FC maximum";
+  }
+
+  if (montant > solde) {
+    return "Solde insuffisant";
+  }
+
+  const nouveauSolde = solde - montant;
+  return `Retrait accepté. Nouveau solde : ${nouveauSolde} FC`;
+};
+
+console.log(retirer(100000, 25000));
+console.log(retirer(100000, 12000));
+console.log(retirer(1000000, 600000));
+console.log(retirer(20000, 50000));

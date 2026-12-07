@@ -226,7 +226,13 @@ Il permet d'écarter rapidement les candidats qui ont du mal à traduire un éno
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## Formater un nombre avec `toLocaleString()`
+
+Pour afficher `75000` sous la forme `75 000` (avec une espace insécable comme séparateur de milliers selon l'usage francophone), utilisez `toLocaleString()` avec la locale `"fr-FR"` (ou `"fr-CD"`) :
+
+```javascript
+const nouveauSolde = 75000;
+console.log(nouveauSolde.toLocaleString("fr-FR")); // "75 000"
 
 **Mon test dans la console :**
 
