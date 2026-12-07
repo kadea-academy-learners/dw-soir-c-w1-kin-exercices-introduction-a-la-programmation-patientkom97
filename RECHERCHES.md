@@ -105,7 +105,22 @@ Ainsi, `-7 % 2` renvoie **`-1`**.
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...const motDePasseAttendu = "KADEA-2026";
+
+const peutAcceder = (aBadgeActif, motDePasseSaisi = "") => {
+  const accesAutorise =
+    aBadgeActif === true || motDePasseSaisi === motDePasseAttendu;
+
+  const message = accesAutorise ? "Accès autorisé" : "Accès refusé";
+  console.log(`${message}`);
+
+  return accesAutorise;
+};
+
+peutAcceder(true, "");
+peutAcceder(false, "KADEA-2026");
+peutAcceder(false, "1234");
+peutAcceder(false, "");
 
 **Mon test dans la console :**
 
