@@ -20,5 +20,29 @@ Qu'est-ce que NaN, et pourquoi NaN === NaN renvoie false ? Quelle fonction utili
 // ===== FIN ÉNONCÉ =====
 
 // ✍️ Ton code ici 👇 (règles : const/let, ===, gabarits littéraux, fonctions fléchées, camelCase)
+const saisie = "2500";
 
+// Résultat faux : "2500" est une chaîne (string) et 500 est un nombre (number).
+// Avec l'opérateur +, JavaScript convertit 500 en texte et fait une concaténation ("2500500") au lieu d'une addition mathématique.
+console.log(saisie + 500);
+
+const totalCorrect = Number(saisie) + 500;
+console.log(totalCorrect);
+
+// Prédictions avant exécution :
+// Number("")     -> 0   (chaîne vide convertie en 0)
+// Number("abc")  -> NaN (texte non numérique impossible à convertir en nombre)
+// Number(" 42 ") -> 42  (les espaces autour sont ignorés)
+// Number(true)   -> 1   (booléen true vaut 1, false vaut 0)
+
+const verifierPredictions = () => {
+  const resVide = Number("");
+  const resAbc = Number("abc");
+  const resEspaces = Number(" 42 ");
+  const resTrue = Number(true);
+
+  console.log(`${resVide}, ${resAbc}, ${resEspaces}, ${resTrue}`);
+};
+
+verifierPredictions();
 

@@ -39,7 +39,25 @@ Ce comportement n'a jamais été corrigé dans ECMAScript afin de ne pas casser 
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## `NaN`, égalité stricte et détection en JavaScript
+
+### Qu'est-ce que `NaN` ?
+
+`NaN` signifie **Not-a-Number** (« pas un nombre ») et c'est une valeur spéciale de type `number` dans le standard IEEE 754. Elle apparaît lorsqu'une opération numérique ne produit pas de nombre valide, par exemple :
+- la conversion d'un texte non numérique (`Number("abc")`) ;
+- des opérations indéterminées comme `0 / 0` ou `Math.sqrt(-1)`.
+
+### Pourquoi `NaN === NaN` renvoie-t-il `false` ?
+
+Selon la norme **IEEE 754** sur les nombres flottants, `NaN` représente un état d'erreur ou d'indétermination mathématique (par exemple le résultat de deux calculs impossibles différents). Considérer que deux valeurs `NaN` sont égales n'aurait pas de sens mathématique : deux opérations ratées ne donnent pas forcément la « même » valeur indéterminée.
+
+En conséquence, `NaN` est **inégal à tout, y compris à lui-même** (`NaN === NaN` vaut `false`).
+
+### Quelle fonction utiliser pour détecter `NaN` ?
+
+Utilisez **`Number.isNaN(valeur)`** :
+- Elle renvoie `true` **uniquement** si `valeur` est déjà de type `number` et vaut `NaN`.
+- Contrairement à la fonction globale `isNaN()`, elle ne convertit pas la valeur en nombre au préalable (`Number.isNaN("abc")` renvoie `false`, alors que `isNaN("abc")` renvoie `true` à cause de la conversion implicite en `NaN`).
 
 **Mon test dans la console :**
 
