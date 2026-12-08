@@ -21,3 +21,26 @@ Cite tous les opérateurs d'affectation composée (+=, -=…) et donne un exempl
 // ✍️ Ton code ici 👇 (règles : const/let, ===, gabarits littéraux, fonctions fléchées, camelCase)
 
 
+const simulerTirelire = () => {
+  const epargneHebdo = 2000;
+  const bonusTousLesQuatre = 4;
+  const montantBonus = 1000;
+  const nombreSemaines = 12;
+
+  let solde = 0;
+
+  for (let semaine = 1; semaine <= nombreSemaines; semaine++) {
+    solde += epargneHebdo;
+
+    if (semaine % bonusTousLesQuatre === 0) {
+      solde += montantBonus;
+      console.log(`Semaine ${semaine} : ${solde} FC (bonus !).`);
+    } else {
+      console.log(`Semaine ${semaine} : ${solde} FC.`);
+    }
+  }
+
+  console.log(`Total après ${nombreSemaines} semaines : ${solde} FC`);
+};
+
+simulerTirelire();

@@ -346,7 +346,39 @@ Lorsque JavaScript rencontre un retour à la ligne immédiatement après `return
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## Opérateurs d'affectation composée en JavaScript
+
+Un opérateur d'affectation composée combine une opération arithmétique, au niveau du bit ou logique avec l'affectation (`=`) à la variable de gauche (`x op= y` équivaut généralement à `x = x op y`).
+
+### Opérateurs arithmétiques et de reste
+
+| Opérateur | Exemple | Résultat |
+| :--- | :--- | :--- |
+| `+=` | `let total = 2000; total += 1000;` | `3000` |
+| `-=` | `let solde = 10000; solde -= 2500;` | `7500` |
+| `*=` | `let montant = 2000; montant *= 1.5;` | `3000` |
+| `/=` | `let total = 12000; total /= 4;` | `3000` |
+| `%=` | `let reste = 10; reste %= 3;` | `1` |
+| `**=` | `let puissance = 2; puissance **= 3;` | `8` |
+
+### Opérateurs au niveau du bit (bitwise)
+
+| Opérateur | Exemple | Résultat |
+| :--- | :--- | :--- |
+| `<<=` | `let bits = 1; bits <<= 2;` | `4` |
+| `>>=` | `let bits = 8; bits >>= 1;` | `4` |
+| `>>>=` | `let bits = -4; bits >>>= 1;` | `2147483646` |
+| `&=` | `let masque = 6; masque &= 3;` | `2` |
+| `^=` | `let drapeau = 5; drapeau ^= 1;` | `4` |
+| `\|=` | `let droits = 1; droits \|= 2;` | `3` |
+
+### Opérateurs d'affectation logique (ES2021)
+
+| Opérateur | Exemple | Résultat |
+| :--- | :--- | :--- |
+| `&&=` | `let actif = true; actif &&= false;` | `false` |
+| `\|\|=` | `let pseudo = ""; pseudo \|\|= "Anonyme";` | `"Anonyme"` |
+| `??=` | `let score = 0; score ??= 10;` | `0` |
 
 **Mon test dans la console :**
 
