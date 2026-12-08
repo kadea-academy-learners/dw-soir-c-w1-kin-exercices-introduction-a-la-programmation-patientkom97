@@ -326,7 +326,9 @@ L'opérateur de **coalescence des nuls** (`??`) renvoie l'opérande de droite **
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## Insertion automatique de point-virgule (ASI) après `return`
+
+Lorsque JavaScript rencontre un retour à la ligne immédiatement après `return`, le mécanisme d'insertion automatique de point-virgule (ASI) insère un `;` implicite juste après `return`. La fonction s'arrête donc aussitôt en renvoyant `undefined`, et l'expression placée sur la ligne suivante n'est jamais retournée. Pour éviter ce piège, il faut toujours placer la valeur retournée sur la même ligne que `return` (ou ouvrir une parenthèse sur la même ligne).
 
 **Mon test dans la console :**
 
