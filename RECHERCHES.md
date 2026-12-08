@@ -396,7 +396,19 @@ Un opérateur d'affectation composée combine une opération arithmétique, au n
 
 **Ma réponse (avec mes mots, 3 à 5 lignes) :**
 
-...
+...## Différence entre `while` et `do...while`
+
+### `while` vs `do...while`
+
+- **`while (condition)`** : évalue la condition **avant** d'exécuter le corps de la boucle. Si la condition est fausse dès le départ, le bloc n'est jamais exécuté (**0 itération** ou plus).
+- **`do { ... } while (condition)`** : exécute le corps de la boucle **une première fois**, puis évalue la condition **à la fin** de l'itération. Le bloc s'exécute donc **au moins 1 fois**, même si la condition est fausse au départ.
+
+### Que donnerait l'étape 4 (départ à `15 %`) avec `do...while` ?
+
+Avec `do...while (batterie > 20)` en partant de `15 %` :
+1. La boucle ferait **1 tour** avant de vérifier `batterie > 20`.
+2. `batterie` passerait de `15` à `0` (ou `-0` selon l'implémentation, ici `0`), `heures` deviendrait `1`, puis `0 > 20` étant `false`, la boucle s'arrêterait.
+3. Le résultat serait donc `Après 1 h, batterie à 0 % : branche ton téléphone !` au lieu de `0` tour et `15 %` restants avec `while`.
 
 **Mon test dans la console :**
 

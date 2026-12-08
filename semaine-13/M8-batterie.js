@@ -21,4 +21,28 @@ Quelle est la différence entre while et do...while ? Que donnerait l'étape 4 a
 
 // ✍️ Ton code ici 👇 (règles : const/let, ===, gabarits littéraux, fonctions fléchées, camelCase)
 
+const simulerDechargeBatterie = (batterieInitiale = 100) => {
+  const perteParHeure = 15;
+  const seuilMinimum = 20;
 
+  let batterie = batterieInitiale;
+  let heures = 0;
+  let toursBoucle = 0;
+
+  // "Au-dessus de 20 %" correspond à batterie > 20.
+  // Depuis 100 % : 100 -> 85 -> 70 -> 55 -> 40 -> 25 -> 10 % (6 tours ; 10 % n'est plus > 20 %).
+  while (batterie > seuilMinimum) {
+    batterie -= perteParHeure;
+    heures += 1;
+    toursBoucle += 1;
+  }
+
+  console.log(
+    `Après ${heures} h, batterie à ${batterie} % : branche ton téléphone ! (${toursBoucle} tour(s) de boucle)`
+  );
+
+  return { heures, batterie, toursBoucle };
+};
+
+simulerDechargeBatterie(100);
+simulerDechargeBatterie(15);
